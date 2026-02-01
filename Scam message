@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    overflow: hidden;
+  }
+
+  .card, .yes-screen {
+    background: rgba(0,0,0,0.25);
+    padding: 35px;
+    border-radius: 25px;
+    text-align: center;
+    max-width: 420px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+
+  h1 {
+    font-size: 2.2em;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 1.15em;
+    margin-bottom: 20px;
+  }
+
+  .buttons {
+    position: relative;
+    height: 70px;
+  }
+
+  button {
+    border: none;
+    padding: 15px 25px;
+    font-size: 1.1em;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  #yes {
+    background: #ff4d6d;
+    color: white;
+    margin-right: 10px;
+  }
+
+  #no {
+    background: #333;
+    color: white;
+    position: absolute;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  .countdown {
+    font-size: 0.95em;
+    opacity: 0.9;
+    margin-top: 15px;
+  }
+
+  .yes-screen {
+    display: none;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Music (starts after interaction for iOS safety) -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+  <h1>Hey, <span id="herName">BABE</span> ❤️</h1>
+  <p>
+    I have an extremely important question…<br><br>
+    Will you be my Valentine? 🌹
+  </p>
+
+  <div class="buttons">
+    <button id="yes">YES 💖</button>
+    <button id="no">NO 🙃</button>
+  </div>
+
+  <div class="countdown" id="countdown"></div>
+</div>
+
+<div class="yes-screen" id="yesScreen">
+  <h1>SHE SAID YES!!! 🥰💘</h1>
+  <p>
+    You are officially my Valentine ❤️<br><br>
+    Dates. Food. Kisses.<br>
+    No refunds 😌
+  </p>
+</div>
+
+<script>
+  // CHANGE HER NAME HERE
+  document.getElementById("herName").innerText = "BABE";
+
+  const yesBtn = document.getElementById("yes");
+  const noBtn = document.getElementById("no");
+  const card = document.getElementById("card");
+  const yesScreen = document.getElementById("yesScreen");
+  const music = document.getElementById("music");
+
+  // YES button — GUARANTEED to work
+  yesBtn.addEventListener("click", () => {
+    card.style.display = "none";
+    yesScreen.style.display = "block";
+    music.play().catch(() => {});
+  });
+
+  // NO button runs away
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 80 - 40;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  // Countdown
+  function updateCountdown() {
+    const now = new Date();
+    const year = now.getMonth() > 1 ? now.getFullYear() + 1 : now.getFullYear();
+    const valentines = new Date(year, 1, 14);
+    const diff = valentines - now;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+
+    document.getElementById("countdown").innerText =
+      `⏳ ${days} days ${hours} hours ${mins} minutes until Valentine’s Day`;
+  }
+
+  setInterval(updateCountdown, 60000);
+  updateCountdown();
+</script>
+
+</body>
+</html>
